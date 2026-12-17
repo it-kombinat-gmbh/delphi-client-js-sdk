@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-18
+
+Version 0.1.5 was tagged but never published to npm. Its changes (listed
+under 0.1.5 below) are first available on npm in 0.1.6. Upgrade from 0.1.4
+directly to 0.1.6.
+
 ### Added
 
 - **Channel token refresh** — the session channel asks the server for fresh
@@ -22,6 +28,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Refused channels** — a channel refused with a 4001–4099 close code now sets
   `lastError` and calls `onError`, and `openSession` replaces such a session
   instead of returning it.
+- **WebRTC gateway errors** — gateway and registration failures now report the
+  server's `reason` text in the error message. Previously such an error could
+  read `[object Object]`.
+
+### Changed
+
+- The package is built with tsup 9. Entry points, file names and the `exports`
+  map are unchanged.
+- Development dependencies updated and audit overrides raised (no runtime
+  dependencies; nothing changes for consumers).
 
 ## [0.1.5] - 2026-08-10
 

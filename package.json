@@ -1,6 +1,6 @@
 {
   "name": "@ki-kombinat/delphi-client-js-sdk",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Session-first SDK for the Delphi voice-AI platform. Read-aloud, browser actions, text chat, and full WebRTC voice calls through one unified API. Zero runtime dependencies in the core; optional React bindings.",
   "keywords": [
     "delphi",
@@ -104,7 +104,10 @@
       "browserslist": "^4.28.7",
       "baseline-browser-mapping": "^2.11.0",
       "source-map-js": "^1.2.2",
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.8",
+      "cross-spawn": "^7.1.1",
+      "semver@7": "^7.8.6",
+      "vite": "^8.3.7"
     }
   }
 }
