@@ -1,0 +1,51 @@
+name: Publish to npm
+# Publishes through npm trusted publishing (GitHub OIDC): no npm token is
+# stored, the registry shows "GitHub Actions" as publisher, and provenance is
+# attached. The package's npm settings must list this repository and this
+# workflow file (publish.yml) as its trusted publisher.
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    name: npm publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Use npm 11.5.1 or later (required for trusted publishing)
+        run: npm install -g npm@11 && npm --version
+      - name: Check the tag matches package.json
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "${{ github.event.release.tag_name }}" = "v$version" || {
+            echo "Tag ${{ github.event.release.tag_name }} does not match package.json version $version"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Skip versions already on npm
+        id: registry
+        run: |
+          if npm view "@ki-kombinat/delphi-client-js-sdk@$VERSION" version >/dev/null 2>&1; then
+            echo "Version $VERSION is already published; nothing to do."
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.registry.outputs.published != 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.registry.outputs.published != 'true'
+        run: pnpm audit --audit-level=low
+      # prepublishOnly runs lint, type-check, tests and the build.
+      - if: steps.registry.outputs.published != 'true'
+        run: npm publish --access public

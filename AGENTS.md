@@ -29,5 +29,9 @@ lockfile, and quality gate belong to this repository.
   commit is reachable on the SDK remote and integration checks pass.
 - Do not publish an npm release merely to update the platform submodule. Publishing
   requires a release request and an appropriate version/changelog change.
+- Releases publish from CI, not from a laptop: bump the version and changelog in
+  a PR, then tag `vX.Y.Z` on main and publish a GitHub release. The `Publish to
+npm` workflow (`.github/workflows/publish.yml`) publishes through npm trusted
+  publishing (OIDC). No npm token exists for this package.
 - Respect the user's existing authorization for commits, PRs, merges, and fixes;
   these rules do not introduce additional approval steps.
