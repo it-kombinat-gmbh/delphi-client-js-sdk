@@ -65,7 +65,7 @@ jobs:
           path: coverage
       - name: Scan and enforce quality gate
         if: env.SONAR_ENABLED == 'true'
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
